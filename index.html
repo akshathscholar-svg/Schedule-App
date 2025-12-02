@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Schedule Builder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>Schedule Builder</h1>
+        <p class="app-subtitle">Plan your week, your way.</p>
+      </header>
+
+      <main class="app-main">
+        <!-- STEP 1: Intro -->
+        <section id="step-1" class="step step-active">
+          <div class="card">
+            <h2>Welcome 👋</h2>
+            <p class="card-text">
+              This is a simple web app where you can:
+            </p>
+            <ul class="card-list">
+              <li>Create an account (stored locally in your browser)</li>
+              <li>Pick a color theme for your calendar</li>
+              <li>Add events with time, title, and location</li>
+            </ul>
+            <button id="btn-to-step-2" class="btn primary">Get started</button>
+          </div>
+        </section>
+
+        <!-- STEP 2: Create account -->
+        <section id="step-2" class="step">
+          <div class="card">
+            <h2>Create your account</h2>
+            <p class="card-text">
+              This is just for this browser. No real backend, no passwords.
+            </p>
+
+            <form id="account-form" class="form">
+              <label class="form-label">
+                Display name
+                <input
+                  type="text"
+                  id="display-name"
+                  class="form-input"
+                  placeholder="Akshath"
+                  required
+                />
+              </label>
+
+              <label class="form-label">
+                Email (optional)
+                <input
+                  type="email"
+                  id="email"
+                  class="form-input"
+                  placeholder="you@example.com"
+                />
+              </label>
+
+              <div class="form-actions">
+                <button type="button" class="btn secondary" id="back-to-1">
+                  Back
+                </button>
+                <button type="submit" class="btn primary">
+                  Continue
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- STEP 3: Theme selection -->
+        <section id="step-3" class="step">
+          <div class="card">
+            <h2>Choose your theme</h2>
+            <p class="card-text">
+              Pick a color style. You can change this later.
+            </p>
+
+            <div class="theme-grid">
+              <!-- 8 themes -->
+
+              <!-- Light / white -->
+              <button class="theme-option" data-theme="light">
+                <div class="theme-swatch theme-light"></div>
+                <span>Light (clean & white)</span>
+              </button>
+
+              <!-- Dark mode -->
+              <button class="theme-option" data-theme="dark">
+                <div class="theme-swatch theme-dark"></div>
+                <span>Dark mode</span>
+              </button>
+
+              <!-- Midnight (deep blue) -->
+              <button class="theme-option" data-theme="midnight">
+                <div class="theme-swatch theme-midnight"></div>
+                <span>Midnight (deep blue)</span>
+              </button>
+
+              <!-- Forest -->
+              <button class="theme-option" data-theme="forest">
+                <div class="theme-swatch theme-forest"></div>
+                <span>Forest (green)</span>
+              </button>
+
+              <!-- Sunset -->
+              <button class="theme-option" data-theme="sunset">
+                <div class="theme-swatch theme-sunset"></div>
+                <span>Sunset (warm gradient)</span>
+              </button>
+
+              <!-- Pink -->
+              <button class="theme-option" data-theme="pink">
+                <div class="theme-swatch theme-pink"></div>
+                <span>Pink (soft pastel)</span>
+              </button>
+
+              <!-- Beach -->
+              <button class="theme-option" data-theme="beach">
+                <div class="theme-swatch theme-beach"></div>
+                <span>Beach (sand → sky)</span>
+              </button>
+
+              <!-- Silver -->
+              <button class="theme-option" data-theme="silver">
+                <div class="theme-swatch theme-silver"></div>
+                <span>Silver (light grey)</span>
+              </button>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn secondary" id="back-to-2">
+                Back
+              </button>
+              <button type="button" class="btn primary" id="to-step-4">
+                Continue to calendar
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: Calendar view with left controls -->
+        <section id="step-4" class="step">
+          <div class="card card-wide">
+            <h2>Your calendar</h2>
+            <p class="card-text">
+              View your week on the right. Use the left panel to add or remove events.
+            </p>
+
+            <div class="calendar-layout">
+              <!-- LEFT: controls / add-event / delete-mode -->
+              <aside class="calendar-controls">
+                <h3 class="controls-title">Controls</h3>
+                <p class="controls-text">
+                  Add a custom event to your week. It will appear in the correct day column.
+                </p>
+
+                <form id="add-event-form" class="form small-form">
+                  <label class="form-label">
+                    Day
+                    <select id="event-day" class="form-input" required>
+                      <option value="mon">Monday</option>
+                      <option value="tue">Tuesday</option>
+                      <option value="wed">Wednesday</option>
+                      <option value="thu">Thursday</option>
+                      <option value="fri">Friday</option>
+                      <option value="sat">Saturday</option>
+                      <option value="sun">Sunday</option>
+                    </select>
+                  </label>
+
+                  <label class="form-label">
+                    Start time
+                    <input
+                      type="time"
+                      id="event-start"
+                      class="form-input"
+                      required
+                    />
+                  </label>
+
+                  <label class="form-label">
+                    End time
+                    <input
+                      type="time"
+                      id="event-end"
+                      class="form-input"
+                      required
+                    />
+                  </label>
+
+                  <label class="form-label">
+                    Title
+                    <input
+                      type="text"
+                      id="event-title"
+                      class="form-input"
+                      placeholder="Study block, game, etc."
+                      required
+                    />
+                  </label>
+
+                  <label class="form-label">
+                    Category
+                    <select id="event-cat" class="form-input" required>
+                      <option value="school">School</option>
+                      <option value="homework">Homework</option>
+                      <option value="aops-math">AoPS Math</option>
+                      <option value="aops-code">AoPS Code</option>
+                      <option value="sports">Sports</option>
+                      <option value="club">Club</option>
+                      <option value="sci-robot">Sci Fair / ROBOTC</option>
+                      <option value="break">Break / Free</option>
+                    </select>
+                  </label>
+
+                  <button type="submit" class="btn primary btn-full">
+                    Add event
+                  </button>
+                </form>
+
+                <hr class="controls-separator" />
+
+                <h4 class="controls-subtitle">Manage events</h4>
+                <p class="controls-hint">
+                  Turn delete mode on, then click an event in the calendar to remove it.
+                </p>
+
+                <button
+                  type="button"
+                  class="btn secondary btn-full"
+                  id="toggle-delete-mode"
+                >
+                  Delete mode: Off
+                </button>
+
+                <button
+                  type="button"
+                  class="btn secondary btn-full"
+                  id="reset-events"
+                >
+                  Reset to default schedule
+                </button>
+              </aside>
+
+              <!-- RIGHT: main calendar -->
+              <div class="calendar-main">
+                <div class="calendar-wrapper">
+                  <div class="calendar-header-row">
+                    <div class="calendar-header-cell">
+                      Mon<br /><span class="calendar-date-label">Dec 1</span>
+                    </div>
+                    <div class="calendar-header-cell">
+                      Tue<br /><span class="calendar-date-label">Dec 2</span>
+                    </div>
+                    <div class="calendar-header-cell">
+                      Wed<br /><span class="calendar-date-label">Dec 3</span>
+                    </div>
+                    <div class="calendar-header-cell">
+                      Thu<br /><span class="calendar-date-label">Dec 4</span>
+                    </div>
+                    <div class="calendar-header-cell">
+                      Fri<br /><span class="calendar-date-label">Dec 5</span>
+                    </div>
+                    <div class="calendar-header-cell">
+                      Sat<br /><span class="calendar-date-label">Dec 6</span>
+                    </div>
+                    <div class="calendar-header-cell">
+                      Sun<br /><span class="calendar-date-label">Dec 7</span>
+                    </div>
+                  </div>
+
+                  <div class="calendar-body">
+                    <div class="calendar-day-column" data-day="mon">
+                      <div class="calendar-day-inner"></div>
+                    </div>
+                    <div class="calendar-day-column" data-day="tue">
+                      <div class="calendar-day-inner"></div>
+                    </div>
+                    <div class="calendar-day-column" data-day="wed">
+                      <div class="calendar-day-inner"></div>
+                    </div>
+                    <div class="calendar-day-column" data-day="thu">
+                      <div class="calendar-day-inner"></div>
+                    </div>
+                    <div class="calendar-day-column" data-day="fri">
+                      <div class="calendar-day-inner"></div>
+                    </div>
+                    <div class="calendar-day-column" data-day="sat">
+                      <div class="calendar-day-inner"></div>
+                    </div>
+                    <div class="calendar-day-column" data-day="sun">
+                      <div class="calendar-day-inner"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn secondary" id="back-to-3">
+                Back
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,560 @@
+/* ============ BASE LAYOUT ============ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  color: #111827;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* 🔹 THEME BACKGROUNDS (APPLIED TO <body>) */
+
+body.theme-light {
+  background: linear-gradient(
+    to top,
+    #e5e7eb 0%,
+    #f3f4f6 40%,
+    #ffffff 100%
+  );
+  color: #111827;
+}
+
+body.theme-dark {
+  background: linear-gradient(
+    to top,
+    #020617 0%,
+    #020617 40%,
+    #0b1120 100%
+  );
+  color: #e5e7eb;
+}
+
+body.theme-midnight {
+  background: linear-gradient(
+    to top,
+    #020617 0%,
+    #020617 30%,
+    #111827 55%,
+    #1d4ed8 100%
+  );
+  color: #e5e7eb;
+}
+
+body.theme-forest {
+  background: linear-gradient(
+    to top,
+    #022c22 0%,
+    #064e3b 35%,
+    #16a34a 70%,
+    #bbf7d0 100%
+  );
+  color: #e5e7eb;
+}
+
+body.theme-sunset {
+  background: linear-gradient(
+    to top,
+    #7c2d12 0%,
+    #ea580c 30%,
+    #ec4899 65%,
+    #fee2e2 100%
+  );
+  color: #111827;
+}
+
+body.theme-pink {
+  background: linear-gradient(
+    to top,
+    #f472b6 0%,
+    #f9a8d4 40%,
+    #fdf2f8 100%
+  );
+  color: #111827;
+}
+
+body.theme-beach {
+  background: linear-gradient(
+    to top,
+    #f5e6c8 0%,
+    #facc6b 35%,
+    #7dd3fc 75%,
+    #e0f2fe 100%
+  );
+  color: #0f172a;
+}
+
+body.theme-silver {
+  background: linear-gradient(
+    to top,
+    #9ca3af 0%,
+    #d1d5db 45%,
+    #f9fafb 100%
+  );
+  color: #111827;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.03em;
+}
+
+.app-subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.app-main {
+  display: flex;
+  justify-content: center;
+}
+
+/* ============ CARD STYLE ============ */
+
+.card {
+  background: rgba(15, 23, 42, 0.92);
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+  width: 100%;
+  max-width: 640px;
+  color: #e5e7eb;
+}
+
+/* Wider card for the calendar step */
+.card-wide {
+  max-width: 1000px;
+}
+
+/* Center cards */
+.step .card {
+  margin: 0 auto;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.card-text {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.card-list {
+  margin: 0 0 14px 20px;
+  padding: 0;
+  font-size: 13px;
+  color: #d1d5db;
+}
+
+/* ============ STEPS ============ */
+
+.step {
+  display: none;
+}
+
+.step-active {
+  display: block;
+}
+
+/* ============ BUTTONS ============ */
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease,
+    color 0.1s ease, border-color 0.1s ease;
+}
+
+.btn.primary {
+  background: #4f46e5;
+  color: white;
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.5);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.6);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.btn.secondary:hover {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Delete mode visual */
+.btn-delete-on {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.9);
+}
+
+/* ============ FORMS ============ */
+
+.form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: #d1d5db;
+  gap: 4px;
+}
+
+.form-input {
+  border-radius: 10px;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: rgba(15, 23, 42, 0.7);
+  color: #e5e7eb;
+  font-size: 13px;
+  padding: 6px 8px;
+}
+
+.form-input:focus {
+  outline: 1px solid #4f46e5;
+  border-color: #4f46e5;
+}
+
+.small-form .form-label {
+  font-size: 11px;
+}
+
+.small-form .form-input {
+  font-size: 12px;
+  padding: 5px 7px;
+}
+
+.form-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ============ THEME SELECTION ============ */
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.theme-option {
+  border-radius: 14px;
+  padding: 8px;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: rgba(15, 23, 42, 0.6);
+  color: #e5e7eb;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  align-items: flex-start;
+}
+
+.theme-option span {
+  font-size: 12px;
+}
+
+.theme-option.selected {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.7);
+}
+
+.theme-swatch {
+  width: 100%;
+  height: 26px;
+  border-radius: 10px;
+}
+
+/* Swatch colors (preview rectangles) */
+
+.theme-light {
+  background: linear-gradient(to right, #ffffff, #f3f4f6);
+}
+
+.theme-dark {
+  background: linear-gradient(to right, #020617, #111827);
+}
+
+.theme-midnight {
+  background: linear-gradient(to right, #020617, #1d4ed8);
+}
+
+.theme-forest {
+  background: linear-gradient(to right, #064e3b, #22c55e);
+}
+
+.theme-sunset {
+  background: linear-gradient(to right, #7c2d12, #ea580c, #ec4899);
+}
+
+.theme-pink {
+  background: linear-gradient(to right, #f472b6, #f9a8d4, #fdf2f8);
+}
+
+.theme-beach {
+  background: linear-gradient(to right, #f5e6c8, #facc6b, #7dd3fc);
+}
+
+.theme-silver {
+  background: linear-gradient(to right, #9ca3af, #d1d5db, #f9fafb);
+}
+
+/* ============ CALENDAR LAYOUT (STEP 4) ============ */
+
+.calendar-layout {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  align-items: flex-start;
+}
+
+/* Left side controls */
+.calendar-controls {
+  flex: 0 0 240px;
+  background: rgba(15, 23, 42, 0.96);
+  border-radius: 14px;
+  padding: 10px 10px 12px;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+.controls-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.controls-text {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.controls-separator {
+  margin: 10px 0;
+  border-color: rgba(55, 65, 81, 0.9);
+}
+
+.controls-subtitle {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.controls-hint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Right side calendar */
+.calendar-main {
+  flex: 1;
+}
+
+/* Calendar container */
+
+.calendar-wrapper {
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.92);
+  overflow: hidden;
+  font-size: 12px;
+}
+
+/* Header row: 7 equal columns */
+.calendar-header-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: rgba(15, 23, 42, 0.98);
+  border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+.calendar-header-cell {
+  padding: 6px 4px;
+  text-align: center;
+  font-weight: 600;
+  color: #e5e7eb;
+  border-right: 1px solid rgba(55, 65, 81, 0.7);
+}
+
+.calendar-header-cell:last-child {
+  border-right: none;
+}
+
+.calendar-date-label {
+  font-weight: 400;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Body: 7 equal columns */
+.calendar-body {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-day-column {
+  min-height: 220px;
+  border-right: 1px solid rgba(31, 41, 55, 0.7);
+  padding: 6px 3px 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-day-column:last-child {
+  border-right: none;
+}
+
+.calendar-day-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Event cards */
+
+.event-card {
+  border-radius: 8px;
+  padding: 4px 5px;
+  font-size: 11px;
+  line-height: 1.3;
+  border: 1px solid transparent;
+  background: rgba(31, 41, 55, 0.95);
+  color: #e5e7eb;
+  cursor: default;
+}
+
+/* Highlight on hover when delete mode is on */
+.event-card.delete-hover {
+  cursor: pointer;
+  outline: 1px dashed rgba(239, 68, 68, 0.9);
+}
+
+/* Time & title */
+
+.event-time {
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+.event-title {
+  font-weight: 400;
+}
+
+/* Color categories */
+
+.event-school {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.85);
+}
+
+.event-homework {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.85);
+}
+
+.event-aops-math {
+  background: rgba(129, 140, 248, 0.22);
+  border-color: rgba(129, 140, 248, 0.9);
+}
+
+.event-aops-code {
+  background: rgba(6, 182, 212, 0.22);
+  border-color: rgba(6, 182, 212, 0.85);
+}
+
+.event-sports {
+  background: rgba(248, 113, 113, 0.24);
+  border-color: rgba(248, 113, 113, 0.9);
+}
+
+.event-club {
+  background: rgba(249, 115, 22, 0.24);
+  border-color: rgba(249, 115, 22, 0.9);
+}
+
+.event-sci-robot {
+  background: rgba(14, 165, 233, 0.24);
+  border-color: rgba(14, 165, 233, 0.9);
+}
+
+.event-break {
+  background: rgba(148, 163, 184, 0.27);
+  border-color: rgba(148, 163, 184, 0.95);
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 800px) {
+  .calendar-layout {
+    flex-direction: column;
+  }
+
+  .calendar-controls {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 16px 10px 30px;
+  }
+
+  .card {
+    padding: 16px 14px 18px;
+  }
+
+  .calendar-header-row {
+    font-size: 10px;
+  }
+
+  .calendar-wrapper {
+    font-size: 11px;
+  }
+}
